@@ -1,0 +1,21 @@
+extends layout
+
+block content
+  h1.header= thisTable.name
+
+  if(fields.length != 0)
+    h2.subheader Изменить
+    form.form-container(method="get" action="/changeFieldPage")
+      .input-group
+        label.input-label(for="myParam") Выберите поле
+        select.input-field(name="myParam")
+          each field in fields
+            option(value=field.id)= field.name
+      input.submit-button(type="submit" value="Изменить")
+
+  h2.subheader Добавить
+  form.form-container(method="get" action="/addFieldPage")
+    input.submit-button(type="submit" value="Добавить")
+
+  .back-button-container
+    a.back-button(href=`/Page/${thisTable.id}`) Вернуться назад

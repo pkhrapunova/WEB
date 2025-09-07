@@ -1,0 +1,10 @@
+extends layout
+
+block content
+  h1.header Таблицы
+  p
+    a.button(href="/addTable") Добавить таблицу
+  ul.table-list
+    each table in tables
+      li.table-item
+        a.table-link(href=`/Page/${table.id}`)= table.name

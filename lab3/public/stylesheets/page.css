@@ -1,0 +1,212 @@
+/* Основные стили — тёмная тема */
+body {
+  background-color: #121212;
+  color: #e0e0e0;
+  font-family: sans-serif;
+}
+
+/* Заголовки */
+.header {
+  text-align: left;
+  font-size: 2.5rem;
+  color: #a3bffa; /* светло-синий */
+  margin-bottom: 20px;
+}
+
+.subheader {
+  font-size: 1.5rem;
+  color: #cbd5e0; /* светло-серый */
+  margin-bottom: 15px;
+}
+
+/* Кнопки */
+/* Кнопка отправки */
+.button,
+.submit-button {
+  display: inline-block;
+  background-color: #2b6cb0;   /* глубокий синий */
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease; /* Изменили на all для анимации transform */
+  transform: translateY(0); /* Начальное положение */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Добавили тень */
+}
+
+.button:hover,
+.submit-button:hover {
+  background-color: #2c5282; /* ещё темнее при наведении */
+  transform: translateY(-3px); /* Поднимаем кнопку на 3px */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* Усиливаем тень при поднятии */
+}
+
+/* Для плавного возврата при уходе курсора */
+.button,
+.submit-button {
+  will-change: transform; /* Оптимизация анимации */
+}
+
+.danger-button {
+  background-color: #c53030;   /* тёмно-красный */
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.danger-button:hover {
+  background-color: #9b2c2c;  /* темнее при наведении */
+}
+
+.cancel-button {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #cbd5e0;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 1.1rem; /* 17.6px при базовом 16px */
+  transition: all 0.3s;
+  font-family: Arial;
+  font-weight: normal;
+  line-height: 1.5;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.cancel-button:hover {
+  background: #b8c2d0;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.back-button-container {
+  margin-top: 30px;
+}
+
+.back-button {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #cbd5e0;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 1.1rem; /* Увеличили размер шрифта */
+  transition: all 0.3s ease;
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.back-button:hover {
+  background: #a3bffa;
+  text-decoration: none;
+  transform: translateY(-3px); /* Поднимаем вверх вместо смещения влево */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  color: #333;
+}
+
+/* Опционально - иконка стрелки */
+.back-button::before {
+  content: "← ";
+  margin-right: 5px;
+}
+/* Контейнер формы */
+.form-container {
+  margin: 20px 0;
+  padding: 20px;
+  background-color: #1e1e1e;
+  border: 1px solid #2d2d2d;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Группы ввода */
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #e0e0e0;
+}
+
+/* Поля ввода */
+.input-field {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #555;
+  border-radius: 5px;
+  font-size: 1rem;
+  background-color: #2a2a2a;
+  color: #ffffff;
+  box-sizing: border-box;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-field:focus {
+  border-color: #7f9cf5;
+  box-shadow: 0 0 5px rgba(127, 156, 245, 0.5);
+}
+
+
+/* Таблица */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  color: #e0e0e0;
+}
+
+.data-table th, .data-table td {
+  border: 1px solid #444;
+  padding: 10px;
+  text-align: left;
+}
+
+.data-table th {
+  background-color: #2d2d2d;
+  color: #ffffff;
+}
+
+.data-table tr:nth-child(even) {
+  background-color: #1c1c1c;
+}
+
+.data-table tr:nth-child(odd) {
+  background-color: #222;
+}
+
+/* Ссылки */
+.link-button {
+  color: #81e6d9;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.link-button:hover {
+  color: #4fd1c5;
+  text-decoration: underline;
+}
+
+/* Сообщения об ошибке */
+.error-message {
+  color: #f56565;
+  background-color: #2a0000;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  border: 1px solid #911;
+}

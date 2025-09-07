@@ -1,0 +1,224 @@
+/* Основные стили */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f9;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* Верхнее меню */
+.menu {
+    display: flex;
+    justify-content: center;
+    background: #2c3e50;
+    padding: 10px;
+    border-bottom: 3px solid #1f2a36;
+}
+
+.menu button {
+    background: #62036e;
+    /* Цвет по умолчанию */
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 0 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+/* Стиль для активной кнопки */
+.menu button.active {
+    background: #b54dd4;
+    /* Цвет при выборе */
+    transform: scale(1.05);
+    /* Небольшое увеличение размера */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    /* Тень для выделения */
+}
+
+/* Эффект при наведении */
+.menu button:hover {
+    background: #681ca5;
+    /* Цвет при наведении */
+    transform: scale(1.05);
+    /* Небольшое увеличение размера */
+}
+
+/* Контейнер секций */
+.sections-container {
+    display: none;
+    margin-top: 20px;
+}
+
+.section {
+    display: none;
+    padding: 20px;
+    background: white;
+    max-width: 800px;
+    /* Увеличим максимальную ширину для таблицы */
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    color: #2c3e50;
+}
+
+/* Стили для таблицы */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Выравнивание последнего столбца (кнопок) по правому краю */
+td:last-child {
+    text-align: right;
+}
+
+/* Стили для кнопок в таблице */
+/* Стили для кнопок "Удалить" и "Изменить" внутри таблицы */
+.second table button {
+    padding: 5px 10px;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.second table button:nth-child(1) {
+    background-color: #f39c12;
+    /* Оранжевый для кнопки "Изменить" */
+    color: white;
+    margin-right: 5px;
+    /* Расстояние между кнопками */
+}
+
+.second table button:nth-child(2) {
+    background-color: #e74c3c;
+    /* Красный для кнопки "Удалить" */
+    color: white;
+}
+
+.second table button:hover {
+    opacity: 0.8;
+}
+
+/* Форма добавления */
+.form-container {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.form-container input,
+.form-container textarea {
+    width: 90%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    margin: 5px auto;
+}
+
+.add-btn {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background: #219653;
+}
+
+#client-reviews {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+#client-reviews h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+#client-reviews-list table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+#client-reviews-list th,
+#client-reviews-list td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+#service-reviews {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+#service-reviews h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+#service-reviews-list table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+#service-reviews-list th,
+#service-reviews-list td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+#client-info {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+#client-info h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+#client-info p {
+    margin: 5px 0;
+    font-size: 16px;
+}

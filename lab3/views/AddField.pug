@@ -1,0 +1,100 @@
+extends layout
+
+block content
+  h1.header Добавить поле
+
+  if error
+    .error-message= error
+
+  form.form-container(method="post" action="/addField" id="fieldForm")
+    .input-group
+      label.input-label(for="name") Название поля *
+      input.input-field(type="text" name="name" value=(name || '') required)
+
+    .input-group
+      label.input-label(for="Type") Тип поля *
+      select.input-field(name="Type" id="fieldType" required)
+        option(value="" disabled selected) -- Выберите тип --
+        option(value="int" selected=(type === 'int')) Целое число (int)
+        option(value="double" selected=(type === 'double')) Число с плавающей точкой (double)
+        option(value="float" selected=(type === 'float')) Дробное число (float)
+        option(value="varchar" selected=(type === 'varchar')) Текст (varchar)
+        option(value="bool" selected=(type === 'bool')) Логическое (bool)
+        option(value="key" selected=(type === 'key')) Ссылка (key)
+
+    #keyFieldsContainer(style=(key === 1 ? 'display: block;' : 'display: none;'))
+      .input-group
+        label.input-label(for="linkTable") Таблица для связи
+        select.input-field(id="linkTable" name="linkTable")
+          option(value="") -- Выберите таблицу --
+          each table in tables
+            option(value=table.id selected=(linkTable == table.id))= table.name
+
+      input(type="hidden" id="linkField" name="linkField")
+      #linkedFieldName(style="margin-top: 0.5rem; font-style: italic; color: #555;")
+
+    .form-actions
+      button.submit-button(type="submit") Добавить
+      button.cancel-button(type="button" onclick="window.history.back()") Отмена
+
+  script.
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('fieldForm');
+      const fieldTypeSelect = document.getElementById('fieldType');
+      const keyFieldsContainer = document.getElementById('keyFieldsContainer');
+      const linkTableSelect = document.getElementById('linkTable');
+      const linkFieldInput = document.getElementById('linkField');
+      const linkedFieldNameDiv = document.getElementById('linkedFieldName');
+
+      // Отображение или скрытие контейнера выбора связи
+      function toggleKeyBlock() {
+        const isKeyType = fieldTypeSelect.value === 'key';
+        keyFieldsContainer.style.display = isKeyType ? 'block' : 'none';
+        linkTableSelect.required = isKeyType;
+        if (!isKeyType) {
+          linkTableSelect.value = '';
+          linkFieldInput.value = '';
+          linkedFieldNameDiv.textContent = '';
+        }
+      }
+
+      // Первичная установка видимости
+      toggleKeyBlock();
+
+      fieldTypeSelect.addEventListener('change', toggleKeyBlock);
+
+      // Валидация перед отправкой
+      form.addEventListener('submit', function(e) {
+        if (fieldTypeSelect.value === 'key' && !linkTableSelect.value) {
+          e.preventDefault();
+          alert('Для поля типа "ключ" необходимо выбрать таблицу');
+          linkTableSelect.focus();
+        }
+      });
+
+      // Загрузка первого поля таблицы
+      linkTableSelect.addEventListener('change', async function() {
+        const tableId = this.value;
+        if (!tableId) {
+          linkFieldInput.value = '';
+          linkedFieldNameDiv.textContent = '';
+          return;
+        }
+
+        try {
+          const response = await fetch('/getFirstFieldForTable', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ tableId })
+          });
+
+          const data = await response.json();
+          linkFieldInput.value = data.field?.id || '';
+          linkedFieldNameDiv.textContent = data.field ? `Связь с полем: ${data.field.name}` : '';
+        } catch (error) {
+          console.error('Error:', error);
+          this.value = '';
+          alert('Ошибка при загрузке таблицы');
+        }
+      });
+    });

@@ -1,0 +1,53 @@
+extends layout
+
+block content
+  h1.header= thisTable.name 
+  p
+    a.button(href=`/TableEdit/${thisTable.id}`) Добавить поле/Изменить существующие поля
+  p
+    a.button(href=`/`) Вернуться назад
+
+  h2.subheader Добавить запись
+  if(fields.length != 0)
+    form.form-container(method="post" action=`/addOne/${thisTable.id}`)
+      .container
+        each field in fields  
+          .input-group
+            label.input-label(for=field.name)= field.name
+            if(field.idKey == null)
+              if(field.field_type == "int" || field.field_type == "double" || field.field_type == "float")
+                input.input-field(type="number" name='myParams[]' required)
+              else if(field.field_type == "bool")
+                select.input-field(name="myParams[]" required)
+                  option(value="" disabled selected) -- Выберите значение --
+                  option(value="True") True
+                  option(value="False") False
+              else
+                input.input-field(type="text" name='myParams[]' required)
+            else 
+              select.input-field(name="myParams[]" required)
+                option(value="" disabled selected) -- Выберите значение --
+                each selValue in selectValues[field.id] || []
+                  option(value=selValue.object_id)= selValue.value
+            input(type='hidden' name='myIds[]' value=field.id)
+
+      input.submit-button(type="submit" value="Добавить")
+
+  if(fields.length != 0)
+    table.data-table
+      thead
+        tr
+          each field in fields
+            th= field.name
+          th Редактировать
+      tbody
+        each group in values
+          tr
+            each val in group
+              -objectId = val.object_id 
+              td= val.displayValue || val.value
+            td
+              a.link-button(href=`/changeOne?table=${thisTable.id}&objectid=${objectId}`) Изменить содержимое
+
+  form(method="post" action=`/deleteTable`)
+    input.danger-button(type="submit" value="Удалить Таблицу")

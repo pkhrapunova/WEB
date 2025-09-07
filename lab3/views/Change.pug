@@ -1,0 +1,37 @@
+extends layout
+
+block content
+  h1.header Изменение
+
+  form.form-container(method="post" action=`/delete/${valueList[0].object_id}`) 
+    input.danger-button(type='submit' value='Удалить')
+
+  form.form-container(method="post" action="/change")
+    .container
+      each field, index in fieldList
+        - var val = valueList[index]
+        .input-group
+          label.input-label(for=field.name)= field.name
+          if(field.idKey == null)
+            if(field.field_type == "int" || field.field_type == "double" || field.field_type == "float")
+              input.input-field(type="number" name='myParams[]' value=val.value required)
+            else if(field.field_type == "bool")
+              select.input-field(name="myParams[]")
+                option(value="" disabled selected)= "-- Выберите значение --"
+                option(value="True" selected=val.value == "True") True
+                option(value="False" selected=val.value == "False") False
+            else
+              input.input-field(type="text" name='myParams[]' value=val.value required)
+          else
+            select.input-field(name="myParams[]" required)
+              option(value="" disabled selected) -- Выберите значение --
+              each selValue in idValues[field.id] || []
+                - var valValue = val.value.toString()
+                - var idVal = selValue.id.toString()
+                if(valValue == idVal)
+                  option(selected value=selValue.id)= selValue.value
+                else
+                  option(value=selValue.id)= selValue.value
+          input(type='hidden' name='myIds[]' value=val.id)
+
+    input.submit-button(type="submit" value="Изменить")

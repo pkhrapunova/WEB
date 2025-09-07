@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление данными</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
+    <script defer src="script2.js"></script>
+</head>
+
+<body>
+
+    <nav class="menu">
+        <button onclick="showSection('clients', getClients)" id="tab-clients">Клиенты</button>
+        <button onclick="showSection('services', getServices)" id="tab-services">Услуги</button>
+        <button onclick="showSection('reviews', getReviews)" id="tab-reviews">Отзывы</button>
+    </nav>
+    <nav class="second">
+        <div id="sections-container" class="sections-container">
+            <section id="clients" class="section">
+                <h2>Список клиентов</h2>
+                <ul id="clients-list" class="list"></ul>
+            
+                <button class="add-btn" onclick="toggleForm('client-form')">Добавить</button>
+            
+                <div id="edit-client-form" class="form-container" style="display: none;">
+                    <input type="hidden" id="edit-client-id">
+                    <input id="edit-lastname" placeholder="Фамилия">
+                    <input id="edit-firstname" placeholder="Имя">
+                    <input id="edit-phone" type="tel" placeholder="Телефон">
+                    <button class="add-btn" onclick="updateClient()">Сохранить изменения</button>
+                </div>
+                <div id="client-form" class="form-container">
+                    <input id="lastname" placeholder="Фамилия">
+                    <input id="firstname" placeholder="Имя">
+                    <input id="phone" type="tel" placeholder="Телефон">
+                    <button class="add-btn" onclick="addClient()">Добавить</button>
+                </div>
+            
+                <!-- Добавленный контейнер для отзывов клиента -->
+                <div id="client-reviews" style="margin-top: 20px;">
+                    <h3>Отзывы клиента</h3>
+                    <div id="client-reviews-list"></div>
+                </div>
+            </section>
+            <section id="services" class="section">
+                <h2>Список услуг</h2>
+                <ul id="services-list" class="list"></ul>
+            
+                <button class="add-btn" onclick="toggleForm('service-form')">Добавить</button>
+            
+                <div id="edit-service-form" class="form-container" style="display: none;">
+                    <input type="hidden" id="edit-service-id">
+                    <input id="edit-serviceName" placeholder="Название услуги">
+                    <input id="edit-servicePrice" placeholder="Цена">
+                    <button class="add-btn" onclick="updateService()">Сохранить изменения</button>
+                </div>
+            
+                <div id="service-form" class="form-container">
+                    <input id="serviceName" placeholder="Название услуги">
+                    <input id="servicePrice" placeholder="Цена">
+                    <button class="add-btn" onclick="addService()">Добавить</button>
+                </div>
+            
+                <!-- Контейнер для отзывов услуги -->
+                <div id="service-reviews" style="margin-top: 20px;">
+                    <h3>Отзывы на услугу</h3>
+                    <div id="service-reviews-list"></div>
+                </div>
+            </section>
+            <section id="reviews" class="section">
+                <h2>Список отзывов</h2>
+                <ul id="reviews-list" class="list"></ul>
+            
+                <button class="add-btn" onclick="toggleForm('review-form')">Добавить</button>
+            
+                <div id="edit-review-form" class="form-container" style="display: none;">
+                    <input type="hidden" id="edit-review-id">
+                    <input id="edit-rating" placeholder="Оценка">
+                    <input id="edit-comment" placeholder="Комментарий">
+                    <select id="edit-clientCode">
+                        <option value="">Выберите клиента</option>
+                    </select>
+                    <select id="edit-serviceCode">
+                        <option value="">Выберите услугу</option>
+                    </select>
+                    <button class="add-btn" onclick="updateReview()">Сохранить изменения</button>
+                </div>
+            
+                <div id="review-form" class="form-container">
+                    <input id="rating" placeholder="Оценка">
+                    <input id="comment" placeholder="Комментарий">
+                    <select id="clientCode">
+                        <option value="">Выберите клиента</option>
+                    </select>
+                    <select id="serviceCode">
+                        <option value="">Выберите услугу</option>
+                    </select>
+                    <button class="add-btn" onclick="addReview()">Добавить</button>
+                </div>
+            
+                <!-- Контейнер для информации о клиенте -->
+                <div id="client-info" style="margin-top: 20px; padding: 15px; background: #f9f9f9; border-radius: 8px; box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);">
+                    <!-- Здесь будет отображаться информация о клиенте -->
+                </div>
+            </section>
+
+            
+        </div>
+    </nav>
+
+</body>
+</html>

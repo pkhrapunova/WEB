@@ -1,0 +1,9 @@
+extends layout
+
+block content
+  h1.header Добавить таблицу
+  form.form-container(method="post" action="/addTable")
+    .input-group
+      label.input-label(for="name") Имя таблицы
+      input.input-field(type="text" name="name" value=name required)
+    input.submit-button(type="submit" value="Добавить")

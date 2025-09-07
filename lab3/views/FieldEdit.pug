@@ -1,0 +1,40 @@
+extends layout
+
+block content
+  h1.header= `Изменить поле ${field.name}`
+
+  form.form-container(method="post" action=`/deleteField/${field.id}`)
+    input.danger-button(type="submit" value="Удалить")
+
+  form.form-container(method="post" action="/changeField")
+    .container
+      .input-group
+        label.input-label(for=field.name) Название
+        input.input-field(type="text" name="name" value=field.name required)
+
+      .input-group
+        label.input-label(for="type") Тип
+        select.input-field(name="type")
+          if(field.field_type == "int")
+            option(selected name="int") int
+          else 
+            option(name="int") int    
+          if(field.field_type == "double")
+            option(selected name="double") double
+          else 
+            option(name="double") double   
+          if(field.field_type == "float")
+            option(selected name="float") float
+          else 
+            option(name="float") float 
+          if(field.field_type == "varchar")
+            option(selected name="varchar") varchar
+          else 
+            option(name="varchar") varchar      
+          if(field.field_type == "bool")
+            option(selected name="bool") bool
+          else 
+            option(name="bool") bool 
+
+      input(type="hidden" name="fieldId" value=field.id)  
+    input.submit-button(type="submit" value="Изменить")
